@@ -1,33 +1,26 @@
-# Build / local environments
-build/
-dist/
+# Python
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
 venv/
-*.egg-info/
 
-# Models and user-generated private data
-models/
-temporary_videos/
+# 打包產物
+build/
+dist/
+installer/
+*.spec
+
+# 本機資料（人數紀錄、設定、暫存影片）── 不要上傳
+campuseye.sqlite3
 *.sqlite3
-*.sqlite3-shm
-*.sqlite3-wal
-*.db
-*.mp4
-*.avi
-*.mov
-*.mkv
+ai_settings.json
+monitor_settings.json
+temporary_videos/
 
-# Local secrets and credentials
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-secrets*.json
+# AI 模型檔太大，用 Download_AI_Model.bat 下載即可
+models/*.onnx
+models/*.pt
+models/_work/
 
-# Installer output (distribute only after review via Releases)
-*.exe
-*.pkg
-*.log
+# 備份
+backup_v1/

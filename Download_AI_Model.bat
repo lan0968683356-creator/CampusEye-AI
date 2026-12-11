@@ -1,12 +1,9 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
+echo [1/2] Downloading basic model YOLOv8n ...
 py download_ai_model.py
-if errorlevel 1 (
- echo.
- echo Download failed. See the message above.
-) else (
- echo.
- echo Model installed successfully. Restart CampusEye AI to enable YOLOv8n.
-)
+echo.
+echo [2/2] Checking advanced models (YOLO11 / pose) ...
+py download_models.py
+echo.
 pause
